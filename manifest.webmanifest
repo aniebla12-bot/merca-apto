@@ -1,0 +1,23 @@
+{
+  "name": "¿Apto en el embarazo?",
+  "short_name": "Apto embarazo",
+  "description": "Consulta si los alimentos de Mercadona son aptos durante el embarazo según las recomendaciones de la AESAN.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf6ef",
+  "theme_color": "#1d5b4f",
+  "categories": ["food", "health", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Escanear código de barras", "short_name": "Escanear", "url": "./#escanear",
+     "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ]
+}

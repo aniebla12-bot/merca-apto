@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d5b4f">
+<title>¿Apto en el embarazo? · Catálogo de Mercadona</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Apto embarazo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d5b4f'/%3E%3Cpath d='M32 46s-13-8-13-17a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 9-13 17-13 17z' fill='%23ff8a70'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#faf6ef; --bg2:#f3ede2; --card:#fff; --ink:#1d2421; --muted:#66706b; --line:#e8e1d4;
+    --brand:#1d5b4f; --brand2:#2f8070; --coral:#ff8a70; --accent:#1d5b4f;
+    --ok:#1f8a5b; --ok-bg:#e3f4ea; --warn:#b26a00; --warn-c:#e59a2b; --warn-bg:#fdf0d8;
+    --bad:#c8372d; --bad-bg:#fde6e3; --na:#7b838a; --na-bg:#eef0f2;
+    --shadow:0 1px 2px rgba(40,30,10,.05),0 6px 20px -8px rgba(40,30,10,.14);
+    --shadow-lg:0 2px 4px rgba(40,30,10,.06),0 18px 40px -16px rgba(40,30,10,.25);
+    --r:16px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#121715; --bg2:#18201d; --card:#1c2421; --ink:#e9eeeb; --muted:#9aa6a0; --line:#2c3632;
+      --brand:#1a4d43; --brand2:#2a7465; --accent:#7fd1bd;
+      --ok:#5cd39a; --ok-bg:#183a2a; --warn:#f0b35a; --warn-c:#f0b35a; --warn-bg:#3a2c14;
+      --bad:#ff7d72; --bad-bg:#3e1d1a; --na:#a9b1b7; --na-bg:#2a3134;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px -8px rgba(0,0,0,.5);
+      --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 18px 40px -16px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Cabecera ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;padding:28px 0 76px;
+    background:radial-gradient(120% 140% at 100% 0%,#3a9a83 0%,transparent 55%),linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%)}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .hero::before{width:280px;height:280px;right:-80px;top:-110px;background:rgba(255,255,255,.07)}
+  .hero::after{width:180px;height:180px;left:-60px;bottom:-90px;background:rgba(255,138,112,.18)}
+  .brandrow{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+  .logo{flex:none;width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.14);display:grid;place-items:center;backdrop-filter:blur(4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .logo svg{width:34px;height:34px}
+  .hero h1{margin:0;font-size:clamp(1.45rem,4.2vw,2.1rem);line-height:1.15;letter-spacing:-.01em}
+  .hero p{margin:6px 0 0;opacity:.88;font-size:clamp(.92rem,2.4vw,1.02rem);max-width:560px}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+  .stat{background:rgba(255,255,255,.13);border-radius:999px;padding:5px 12px;font-size:.84rem;display:inline-flex;align-items:center;gap:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .stat b{font-weight:700}
+  .stat .d{width:9px;height:9px;border-radius:50%}
+  #install{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:6px 14px;background:#fff;color:var(--brand);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 4px 14px -4px rgba(0,0,0,.3)}
+  #install[hidden]{display:none}
+  #install svg{width:16px;height:16px}
+
+  /* ---------- Buscador y filtros ---------- */
+  .controls{position:sticky;top:0;z-index:10;margin-top:-52px;padding-top:8px}
+  .panel{background:var(--card);border-radius:20px;box-shadow:var(--shadow-lg);padding:14px;border:1px solid var(--line)}
+  .search{display:flex;gap:8px}
+  .field{flex:1;min-width:0;position:relative}
+  .field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+  #q{width:100%;font:inherit;font-size:1.05rem;padding:13px 14px 13px 44px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
+  #q::placeholder{color:var(--muted)}
+  #q:focus{outline:none;border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand2) 18%,transparent)}
+  #scan{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--coral),#f2665a);color:#fff;font:inherit;font-weight:600;font-size:.98rem;cursor:pointer;box-shadow:0 6px 16px -6px rgba(242,102,90,.7);transition:transform .12s,box-shadow .12s}
+  #scan:hover{transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(242,102,90,.8)}
+  #scan:active{transform:translateY(0)}
+  #scan[hidden]{display:none}
+  #scan svg{width:22px;height:22px}
+
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .lv{--c:var(--ok);--cb:var(--ok-bg);display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer;text-align:left;transition:background .15s,border-color .15s,opacity .15s}
+  .lv[data-l="1"]{--c:var(--warn-c);--cb:var(--warn-bg)} .lv[data-l="2"]{--c:var(--bad);--cb:var(--bad-bg)}
+  .lv .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;background:var(--c)}
+  .lv .tx{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .lv .tx span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lv .tx small{color:var(--muted);font-size:.78rem}
+  .lv[aria-pressed="true"]{background:var(--cb);border-color:var(--c)}
+  .lv[aria-pressed="false"]{opacity:.55}
+  .lv[aria-pressed="false"] .ic{background:var(--muted)}
+
+  .cats{display:flex;gap:6px;overflow-x:auto;margin:12px -14px -4px;padding:2px 14px 6px;scrollbar-width:thin;scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+  .cats::-webkit-scrollbar{height:4px} .cats::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .cat{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.86rem;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+  .cat:hover{border-color:var(--brand2)}
+  .cat[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .cat .e{font-size:1rem;line-height:1}
+  #cat{display:none}
+
+  .suggest{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0;font-size:.86rem;color:var(--muted)}
+  .suggest[hidden]{display:none}
+  .suggest button{border:1px dashed color-mix(in srgb,var(--brand2) 55%,transparent);background:transparent;color:var(--accent);border-radius:999px;padding:4px 11px;font:inherit;cursor:pointer}
+  .suggest button:hover{background:color-mix(in srgb,var(--brand2) 10%,transparent)}
+
+  /* ---------- Aviso ---------- */
+  .aviso{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn-c) 45%,transparent);border-radius:var(--r);padding:12px 14px;margin:16px 0 0;font-size:.88rem;line-height:1.45}
+  .aviso .ai{flex:none;width:30px;height:30px;border-radius:10px;background:var(--warn-c);color:#fff;display:grid;place-items:center;font-weight:800}
+  .aviso strong{color:var(--warn)}
+
+  /* ---------- Resultados ---------- */
+  #count{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--muted);font-size:.88rem;margin:18px 0 10px;min-height:1.4em}
+  #count .total{color:var(--ink);font-weight:700;font-size:1rem}
+  #count .sum{display:inline-flex;align-items:center;gap:6px}
+  #count .sum i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  ul#list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:start}
+
+  .p{--lc:var(--line);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 18px;display:grid;grid-template-columns:84px 1fr;gap:14px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;animation:pop .25s ease both}
+  .p:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .p::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--lc)}
+  .p.l0{--lc:var(--ok)} .p.l1{--lc:var(--warn-c)} .p.l2{--lc:var(--bad)} .p.l3{--lc:var(--na)}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .thumb{width:84px;height:84px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+  .thumb img{width:100%;height:100%;object-fit:contain;padding:4px}
+  .noimg{width:100%;height:100%;display:grid;place-items:center;font-size:2rem;background:var(--bg2)}
+  .pb{min-width:0}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px 3px 4px}
+  .badge i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.7rem;font-weight:800}
+  .b0{background:var(--ok-bg);color:var(--ok)} .b0 i{background:var(--ok)}
+  .b1{background:var(--warn-bg);color:var(--warn)} .b1 i{background:var(--warn-c)}
+  .b2{background:var(--bad-bg);color:var(--bad)} .b2 i{background:var(--bad)}
+  .b3{background:var(--na-bg);color:var(--na)} .b3 i{background:var(--na)}
+  .price{font-weight:700;font-size:.95rem;white-space:nowrap}
+  .tag{font-size:.75rem;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--bg2);color:var(--muted)}
+  .p h3{margin:6px 0 0;font-size:1.02rem;line-height:1.3}
+  .p h3 a{color:inherit;text-decoration:none} .p h3 a:hover{color:var(--accent);text-decoration:underline}
+  .meta{color:var(--muted);font-size:.82rem;margin-top:2px}
+  .reasons{list-style:none;margin:8px 0 0;padding:0;font-size:.89rem}
+  .reasons li{position:relative;padding-left:16px;margin:3px 0}
+  .reasons li::before{content:"";position:absolute;left:3px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--lc)}
+  #more{display:block;margin:0 auto 34px;padding:12px 26px;border-radius:999px;border:1.5px solid var(--brand2);background:var(--card);color:var(--accent);font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--shadow);transition:background .15s}
+  #more:hover{background:color-mix(in srgb,var(--brand2) 10%,var(--card))}
+  #more[hidden]{display:none}
+
+  .watch{margin-top:10px;background:var(--bg);border-radius:12px;padding:9px 11px}
+  .watch h4{margin:0 0 5px;font-size:.74rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .watch ul{list-style:none;margin:0;padding:0;font-size:.86rem}
+  .watch li{display:grid;grid-template-columns:20px 1fr;gap:6px;margin:4px 0;align-items:start}
+  .watch .ic{width:18px;height:18px;margin-top:2px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.68rem}
+  .watch .w0 .ic{background:var(--ok)} .watch .w1 .ic{background:var(--warn-c)} .watch .w2 .ic{background:var(--bad)}
+  .watch details{margin-top:6px;font-size:.82rem;color:var(--muted)}
+  .watch summary{cursor:pointer;color:var(--accent);font-weight:600}
+  .watch details p{margin:6px 0 0}
+  .watch mark{background:#ffe58a;color:#1d2421;padding:0 2px;border-radius:3px}
+  .srcnote{margin-top:10px;font-size:.8rem;color:var(--muted);background:var(--bg2);border-radius:10px;padding:7px 10px}
+  .eanmsg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0;font-size:.92rem;box-shadow:var(--shadow)}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+  .empty{grid-column:1/-1;padding:40px 20px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+  .empty .big{font-size:2.6rem;display:block;margin-bottom:6px}
+
+  footer{font-size:.8rem;color:var(--muted);padding:20px 0 36px;border-top:1px solid var(--line);line-height:1.6}
+
+  /* ---------- Escáner ---------- */
+  #scanner{position:fixed;inset:0;z-index:50;background:rgba(8,14,12,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:#fff}
+  #scanner[hidden]{display:none}
+  #scanner .frame{position:relative;width:min(92vw,520px);aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  #scanner video{width:100%;height:100%;object-fit:cover}
+  #scanner .guide{position:absolute;left:8%;right:8%;top:32%;bottom:32%;border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.38)}
+  #scanner .line{position:absolute;left:10%;right:10%;top:50%;height:2px;background:var(--coral);box-shadow:0 0 12px var(--coral);animation:scanline 1.6s ease-in-out infinite alternate}
+  @keyframes scanline{from{top:36%}to{top:64%}}
+  #scanMsg{margin:16px 0;text-align:center;max-width:520px;font-size:.95rem}
+  #scanClose{padding:11px 28px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer;background:#fff;color:#1d2421}
+
+  @media (max-width:560px){
+    .hero{padding:20px 0 70px}
+    .logo{width:46px;height:46px;border-radius:14px} .logo svg{width:28px;height:28px}
+    .stats{margin-top:12px} .stat{font-size:.78rem;padding:4px 10px}
+    .panel{padding:10px;border-radius:18px}
+    .cats{margin:10px -10px -2px;padding:2px 10px 4px}
+    #scan{padding:0 13px} #scan span{display:none}
+    .levels{gap:6px} .lv{padding:7px;gap:6px;font-size:.82rem} .lv .ic{width:22px;height:22px;font-size:.75rem} .lv .tx span{white-space:normal;font-size:.8rem;line-height:1.1}
+    .p{grid-template-columns:64px 1fr;gap:11px;padding:12px 12px 12px 16px}
+    .thumb{width:64px;height:64px;border-radius:12px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brandrow">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M24 40s-14-8.6-14-18.2A7.8 7.8 0 0 1 24 17a7.8 7.8 0 0 1 14 4.8C38 31.4 24 40 24 40z" fill="#ff8a70"/><path d="M24 17c0-4 2-7.5 6-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M30 8c2.8-.6 5 .3 6.2 2.2-2.6 1-4.8.6-6.2-2.2z" fill="#9be3c9"/></svg>
+    </div>
+    <div>
+      <h1>¿Apto en el embarazo?</h1>
+      <p>Busca cualquier alimento de Mercadona o escanea su código de barras y descubre si es apto, apto con precaución o no recomendado.</p>
+    </div>
+  </div>
+  <div class="stats"><span id="stats" style="display:contents"></span>
+    <button id="install" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Instalar app</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="controls">
+    <div class="panel">
+      <div class="search">
+        <div class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Busca un alimento o un código de barras" autocomplete="off" enterkeyhint="search" aria-label="Buscar alimento o código de barras">
+        </div>
+        <button id="scan" type="button" hidden aria-label="Escanear código de barras" title="Escanear código de barras">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
+          <span>Escanear</span>
+        </button>
+      </div>
+      <div class="levels" id="levels" role="group" aria-label="Filtrar por nivel"></div>
+      <div class="cats" id="cats" role="group" aria-label="Filtrar por categoría"></div>
+      <select id="cat" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
+    </div>
+  </div>
+
+  <div class="suggest" id="suggest"><span>Prueba con:</span></div>
+
+  <div class="aviso" role="note">
+    <span class="ai" aria-hidden="true">i</span>
+    <div><strong>Aviso importante:</strong> la clasificación es <strong>orientativa y automática</strong>: se ha generado con reglas a partir del nombre, la categoría y los ingredientes de cada producto, siguiendo las recomendaciones de la <a href="https://www.aesan.gob.es/AECOSAN/web/para_el_consumidor/ampliacion/Consejos_Embarazo.htm" target="_blank" rel="noopener">AESAN</a>. Puede contener errores y <strong>no sustituye el consejo de tu matrona o tu médico</strong>.</div>
+  </div>
+
+  <div id="count" aria-live="polite"></div>
+  <div id="eanmsg" class="eanmsg" hidden></div>
+  <ul id="list"></ul>
+  <button id="more" hidden>Ver más</button>
+
+  <footer>
+    Datos del catálogo de <a href="https://tienda.mercadona.es" target="_blank" rel="noopener">tienda.mercadona.es</a> (código postal 15403)<span id="updated"></span>. Precios orientativos; pueden cambiar.
+    Web no oficial, sin relación con Mercadona.<br>
+    Los productos de otros supermercados se consultan al escanear en <a href="https://es.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (datos bajo licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>).<br>
+    Fuentes: AESAN, <a href="https://www.aesan.gob.es/AECOSAN/web/para_el_consumidor/ampliacion/Consejos_Embarazo.htm" target="_blank" rel="noopener">«Alimentación segura durante el embarazo»</a> y
+    <a href="https://www.aesan.gob.es/actualidad/actualidad-noticias/listeriosis_embarazo" target="_blank" rel="noopener">«Prevención de la listeriosis durante el embarazo»</a>. Cafeína: EFSA (máx. 200 mg/día).
+  </footer>
+</main>
+
+<div id="scanner" hidden role="dialog" aria-modal="true" aria-label="Escáner de código de barras">
+  <div class="frame"><video id="video" playsinline muted></video><div class="guide"></div><div class="line"></div></div>
+  <div id="scanMsg">Apunta al código de barras del envase.</div>
+  <button id="scanClose" type="button">Cerrar</button>
+</div>
+
+<script src="data/catalogo.js"></script>
+<script src="ingredients.js"></script>
+<script src="off.js"></script>
+<script>
+(function(){
+  const LEVELS=[
+    {l:0,label:"Apto",plural:"aptos",icon:"✓",color:"var(--ok)"},
+    {l:1,label:"Con precaución",plural:"con precaución",icon:"!",color:"var(--warn-c)"},
+    {l:2,label:"No recomendado",plural:"no recomendados",icon:"✕",color:"var(--bad)"},
+    {l:3,label:"Sin datos",plural:"sin datos",icon:"?",color:"var(--na)"}
+  ];
+  const CAT_EMOJI={"Aceite, especias y salsas":"🫒","Agua y refrescos":"🥤","Aperitivos":"🥨","Arroz, legumbres y pasta":"🍝",
+    "Azúcar, caramelos y chocolate":"🍫","Bebé":"🍼","Bodega":"🍷","Cacao, café e infusiones":"☕","Carne":"🥩",
+    "Cereales y galletas":"🥣","Charcutería y quesos":"🧀","Congelados":"❄️","Conservas, caldos y cremas":"🥫",
+    "Fitoterapia y parafarmacia":"🌿","Fruta y verdura":"🥦","Huevos, leche y mantequilla":"🥚","Marisco y pescado":"🐟",
+    "Panadería y pastelería":"🥐","Pizzas y platos preparados":"🍕","Postres y yogures":"🍮","Zumos":"🧃"};
+  const SUGGEST=["jamón serrano","salmón ahumado","queso fresco","sushi","paté","café","huevos","tiramisú"];
+  const PAGE=60;
+  const listEl=document.getElementById("list"), countEl=document.getElementById("count"),
+        moreEl=document.getElementById("more"), qEl=document.getElementById("q"),
+        catEl=document.getElementById("cat"), levelsEl=document.getElementById("levels"),
+        catsEl=document.getElementById("cats"), sugEl=document.getElementById("suggest");
+
+  if(!window.CATALOGO){ countEl.textContent="No se ha podido cargar el catálogo (falta data/catalogo.js)."; return; }
+  const {reasons:R, products:P, updated:UPD}=window.CATALOGO;
+  let updTxt="";
+  if(UPD){ const [y,m,d]=UPD.split("-").map(Number);
+    updTxt=new Date(y,m-1,d).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+    document.getElementById("updated").textContent=", actualizado el "+updTxt; }
+
+  const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const eur=v=>v==null||v===""?"":Number(v).toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+  const fmt=n=>n.toLocaleString("es-ES");
+
+  // Índice de búsqueda: nombre + categorías
+  // _s: nombre + subcategorías. La sección de primer nivel (_t) solo se usa si no hay ningún resultado,
+  // porque nombres como «Charcutería y quesos» harían que «queso» encontrase también los chorizos.
+  P.forEach(p=>{ p._n=norm(p.n); p._s=norm(p.n+" "+p.c[1]+" "+p.c[2]); p._t=norm(p.c[0]); });
+
+  // Cifras de la cabecera
+  const counts=[0,0,0]; P.forEach(p=>counts[p.l]++);
+  document.getElementById("stats").innerHTML=
+    `<span class="stat"><b>${fmt(P.length)}</b> alimentos analizados</span>`+
+    LEVELS.slice(0,3).map(x=>`<span class="stat"><i class="d" style="background:${x.l===0?"#7de0ad":x.l===1?"#ffc766":"#ff8a80"}"></i><b>${fmt(counts[x.l])}</b> ${x.plural}</span>`).join("")+
+    (updTxt?`<span class="stat">Actualizado el ${esc(updTxt)}</span>`:"");
+
+  // Filtro de nivel
+  const active=new Set([0,1,2]);
+  LEVELS.slice(0,3).forEach(x=>{
+    const b=document.createElement("button");
+    b.className="lv"; b.type="button"; b.setAttribute("aria-pressed","true"); b.dataset.l=x.l;
+    b.innerHTML=`<span class="ic" aria-hidden="true">${x.icon}</span><span class="tx"><span>${x.label}</span><small>${fmt(counts[x.l])}</small></span>`;
+    b.title="Mostrar u ocultar: "+x.label;
+    b.onclick=()=>{ if(active.has(x.l)){active.delete(x.l);b.setAttribute("aria-pressed","false");} else {active.add(x.l);b.setAttribute("aria-pressed","true");} render(); };
+    levelsEl.appendChild(b);
+  });
+
+  // Filtro de categoría: botones con icono (el <select> oculto guarda el valor)
+  const cats=[...new Set(P.map(p=>p.c[0]))].sort((a,b)=>a.localeCompare(b,"es"));
+  cats.forEach(c=>{ const o=document.createElement("option"); o.value=c; o.textContent=c; catEl.appendChild(o); });
+  function catBtn(value,label,emoji){
+    const b=document.createElement("button");
+    b.type="button"; b.className="cat"; b.dataset.v=value; b.setAttribute("aria-pressed",value===""?"true":"false");
+    b.innerHTML=`<span class="e" aria-hidden="true">${emoji}</span>${esc(label)}`;
+    b.onclick=()=>{ catEl.value=value; syncCats(); render(); };
+    catsEl.appendChild(b);
+  }
+  catBtn("","Todas","🛒");
+  cats.forEach(c=>catBtn(c,c,CAT_EMOJI[c]||"🍽️"));
+  function syncCats(){ catsEl.querySelectorAll(".cat").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===catEl.value?"true":"false")); }
+
+  // Búsquedas de ejemplo
+  SUGGEST.forEach(s=>{ const b=document.createElement("button"); b.type="button"; b.textContent=s;
+    b.onclick=()=>{ qEl.value=s; render(); qEl.focus(); }; sugEl.appendChild(b); });
+
+  let results=[], shown=0;
+  function score(p,terms){
+    // Prioriza coincidencias en el nombre y al inicio del nombre
+    // Palabra completa al principio > palabra completa > principio de palabra > dentro del nombre
+    let s=0; for(const t of terms){ const e=t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      if(new RegExp("^"+e+"\\b").test(p._n)) s+=5; else if(new RegExp("\\b"+e+"\\b").test(p._n)) s+=4;
+      else if(p._n.startsWith(t)) s+=3; else if(new RegExp("\\b"+e).test(p._n)) s+=2; else if(p._n.includes(t)) s+=1; }
+    return s;
+  }
+  // Códigos de barras: se comparan sin ceros a la izquierda (UPC-A = EAN-13 con un 0 delante)
+  const eanKey=s=>String(s||"").replace(/\D/g,"").replace(/^0+/,"");
+  const byEan=new Map(); P.forEach(p=>{ const k=eanKey(p.e); if(k){ if(!byEan.has(k)) byEan.set(k,[]); byEan.get(k).push(p);} });
+  const eanMsg=document.getElementById("eanmsg");
+
+  function summary(){
+    const c=[0,0,0,0]; results.forEach(p=>c[p.l]++);
+    const total=results.length===1?"1 producto":`${fmt(results.length)} productos`;
+    countEl.innerHTML=`<span class="total">${total}</span>`+
+      LEVELS.filter(x=>c[x.l]).map(x=>`<span class="sum"><i style="background:${x.color}"></i>${fmt(c[x.l])} ${c[x.l]===1?x.label.toLowerCase():x.plural}</span>`).join("");
+  }
+
+  function render(){
+    const raw=qEl.value.trim();
+    eanMsg.hidden=true;
+    sugEl.hidden=!!raw;
+    if(/^\d{6,14}$/.test(raw)){
+      // Búsqueda por código de barras: ignora los filtros para que el producto aparezca siempre
+      const k=eanKey(raw);
+      results=byEan.get(k)||(raw.length<8?P.filter(p=>eanKey(p.e).startsWith(k)):[]);
+      if(!results.length && raw.length>=8) lookupOff(raw);
+      else if(!results.length){
+        eanMsg.hidden=false;
+        eanMsg.innerHTML=`No hay ningún producto con el código <strong>${esc(raw)}</strong>. Escribe el código completo (8 o 13 cifras).`;
+      }
+    } else {
+      const q=norm(raw), terms=q.split(/\s+/).filter(Boolean), cat=catEl.value;
+      const base=P.filter(p=>active.has(p.l) && (!cat||p.c[0]===cat));
+      results=base.filter(p=>terms.every(t=>p._s.includes(t)));
+      if(!results.length && terms.length) results=base.filter(p=>terms.every(t=>p._s.includes(t)||p._t.includes(t)));
+      if(terms.length) results=results.map(p=>[score(p,terms),p]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+    }
+    listEl.innerHTML=""; shown=0; more();
+    summary();
+    if(!results.length && eanMsg.hidden) listEl.innerHTML='<li class="empty"><span class="big" aria-hidden="true">🔍</span>No hay productos que coincidan.<br>Prueba con otra palabra o quita algún filtro.</li>';
+  }
+  // ---------- Productos de otros supermercados: Open Food Facts ----------
+  const offCache=new Map(); let offToken=0;
+  const notFoundMsg=code=>`No encontramos el código <strong>${esc(code)}</strong> ni en el catálogo de Mercadona ni en
+    <a href="https://es.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>.
+    Si es un producto al peso (carne, fruta, queso al corte…), su etiqueta lleva un código propio: prueba a <strong>buscarlo por su nombre</strong>.`;
+  async function lookupOff(code){
+    const token=++offToken;
+    eanMsg.hidden=false;
+    eanMsg.textContent="No está en el catálogo de Mercadona. Buscando en Open Food Facts…";
+    let prod;
+    try{
+      if(!window.OFF) throw new Error("off.js no cargado");
+      prod=offCache.has(code)?offCache.get(code):await window.OFF.lookup(code,R);
+      offCache.set(code,prod);
+    }catch(e){
+      if(token!==offToken) return;
+      eanMsg.innerHTML=`No está en el catálogo de Mercadona y no hemos podido consultar Open Food Facts (sin conexión o servicio saturado).
+        <button type="button" id="offRetry" class="chip" style="margin-top:8px">Reintentar</button>`;
+      document.getElementById("offRetry").onclick=()=>lookupOff(code);
+      return;
+    }
+    if(token!==offToken || qEl.value.trim()!==code) return;
+    if(!prod){ eanMsg.innerHTML=notFoundMsg(code); return; }
+    eanMsg.hidden=true;
+    results=[prod]; listEl.innerHTML=""; shown=0; more();
+    countEl.innerHTML='<span class="total">1 producto</span><span>de otro supermercado</span>';
+  }
+  const reasonText=c=>(R[c]||(window.OFF&&window.OFF.EXTRA[c])||[0,c])[1];
+
+  // «Ingredientes a vigilar» (solo si el producto lleva alguno)
+  function watchHtml(p){
+    if(!p.g || !window.INGWATCH) return "";
+    const x=p.x||"";
+    const a=window.INGWATCH.analyze(p.g,{b:x.includes("b"),h:x.includes("h"),s:x.includes("s"),r:x.includes("r"),codes:p.r,name:norm(p.n)});
+    if(!a) return "";
+    const IC=["✓","!","✕"], TIP=["Apto","Precaución","Evitar"];
+    return `<div class="watch"><h4>Ingredientes a vigilar</h4><ul>${a.items.map(i=>
+      `<li class="w${i.l}"><span class="ic" title="${TIP[i.l]}" aria-label="${TIP[i.l]}">${IC[i.l]}</span><span><strong>${esc(i.t)}:</strong> ${esc(i.m)}</span></li>`).join("")}</ul>
+      <details><summary>Ver todos los ingredientes</summary><p>${a.html}</p></details></div>`;
+  }
+
+  const thumb=p=>{
+    const ph=`<div class="noimg">${CAT_EMOJI[p.c&&p.c[0]]||"🍽️"}</div>`;
+    return `<div class="thumb">${p.t?`<img loading="lazy" src="${esc(p.t)}" alt="" onerror="this.outerHTML='<div class=&quot;noimg&quot;>🍽️</div>'">`:ph}</div>`;
+  };
+  const badge=lv=>`<span class="badge b${lv.l}"><i aria-hidden="true">${lv.icon}</i>${lv.label}</span>`;
+  const reasonsHtml=p=>`<ul class="reasons">${p.r.map(c=>`<li>${esc(reasonText(c))}</li>`).join("")}</ul>`;
+
+  function card(p){
+    const lv=LEVELS[p.l];
+    if(p.src==="off"){
+      return `<li class="p l${p.l}">${thumb(p)}<div class="pb">
+        <div class="top">${badge(lv)}<span class="tag">Otro supermercado</span></div>
+        <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.n)}</a></h3>
+        <div class="meta">${[p.brand,p.f,"Código "+p.e].filter(Boolean).map(esc).join(" · ")}</div>
+        ${reasonsHtml(p)}
+        ${watchHtml(p)}
+        <div class="srcnote">No está en el catálogo de Mercadona. Clasificado con los datos de <a href="${esc(p.url)}" target="_blank" rel="noopener">Open Food Facts</a>,
+          una base de datos colaborativa: puede estar incompleta, así que la clasificación es menos fiable. Comprueba la etiqueta.</div>
+      </div></li>`;
+    }
+    const ref=p.rp?`${eur(p.rp)}/${esc(p.rf)}`:"";
+    return `<li class="p l${p.l}">${thumb(p)}<div class="pb">
+      <div class="top">${badge(lv)}${p.p!=null&&p.p!==""?`<span class="price">${eur(p.p)}</span>`:""}</div>
+      <h3><a href="https://tienda.mercadona.es/product/${encodeURIComponent(p.i)}" target="_blank" rel="noopener">${esc(p.n)}</a></h3>
+      <div class="meta">${[esc(p.f),ref,esc(p.c[1])].filter(Boolean).join(" · ")}</div>
+      ${reasonsHtml(p)}
+      ${watchHtml(p)}
+      ${p.ni?`<div class="srcnote">Mercadona no publica los ingredientes de este producto: la clasificación se basa solo en su nombre y su categoría. Revisa la etiqueta del envase.</div>`:""}
+    </div></li>`;
+  }
+  function more(){
+    const next=results.slice(shown,shown+PAGE);
+    listEl.insertAdjacentHTML("beforeend",next.map(card).join(""));
+    shown+=next.length; moreEl.hidden=shown>=results.length;
+    moreEl.textContent=`Ver más (${fmt(results.length-shown)} restantes)`;
+  }
+  moreEl.onclick=more;
+  let timer; qEl.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(render,120);});
+  catEl.onchange=()=>{ syncCats(); render(); };
+  // Permite enlazar búsquedas: index.html#q=jamon
+  function fromHash(){ const h=new URLSearchParams(location.hash.slice(1)); if(h.has("q")) qEl.value=h.get("q"); render(); }
+  window.addEventListener("hashchange",fromHash);
+  fromHash();
+
+  // ---------- Escáner de código de barras ----------
+  // Usa el BarcodeDetector nativo (Chrome/Edge en Android, Safari reciente) y, si no existe o no lee EAN,
+  // carga bajo demanda un sustituto (ZXing en WebAssembly) desde jsDelivr.
+  const scanBtn=document.getElementById("scan"), scanner=document.getElementById("scanner"),
+        video=document.getElementById("video"), scanMsg=document.getElementById("scanMsg");
+  const FORMATS=["ean_13","ean_8","upc_a","upc_e"];
+  const POLYFILL="https://fastly.jsdelivr.net/npm/barcode-detector@3.2.5/dist/es/ponyfill.min.js";
+  let detector=null, stream=null, running=false;
+
+  // El botón se muestra siempre: si el navegador no deja usar la cámara (p. ej. http:// sin cifrar), se explica al pulsarlo
+  scanBtn.hidden=false;
+
+  async function getDetector(){
+    if(detector) return detector;
+    try{
+      if("BarcodeDetector" in window){
+        const ok=await window.BarcodeDetector.getSupportedFormats();
+        if(ok.includes("ean_13")) return detector=new window.BarcodeDetector({formats:FORMATS.filter(f=>ok.includes(f))});
+      }
+    }catch(e){}
+    scanMsg.textContent="Cargando el lector…";
+    const mod=await import(POLYFILL);
+    return detector=new mod.BarcodeDetector({formats:FORMATS});
+  }
+
+  async function openScanner(){
+    scanner.hidden=false; scanMsg.textContent="Abriendo la cámara…";
+    try{
+      if(!window.isSecureContext) throw Object.assign(new Error(),{name:"InsecureContext"});
+      if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) throw Object.assign(new Error(),{name:"NoMedia"});
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+      video.srcObject=stream; await video.play();
+      await getDetector();
+      scanMsg.textContent="Apunta al código de barras del envase.";
+      running=true; loop();
+    }catch(e){
+      const m={NotAllowedError:"No se ha dado permiso para usar la cámara. Actívalo en los ajustes del navegador o escribe el número del código en el buscador.",
+               NotFoundError:"No se ha encontrado ninguna cámara. Puedes escribir el número del código de barras en el buscador.",
+               InsecureContext:`El navegador solo deja usar la cámara si la web se abre con https:// (ahora es ${location.protocol}//${location.host}). Ábrela con la dirección https o escribe el número del código de barras en el buscador.`,
+               NoMedia:"Este navegador no permite usar la cámara desde una web. Prueba con Chrome o Safari actualizados, o escribe el número del código de barras en el buscador."};
+      scanMsg.textContent=m[e&&e.name]||"No se ha podido iniciar el escáner. Puedes escribir el número del código de barras en el buscador.";
+      stopCamera();
+    }
+  }
+  function stopCamera(){
+    running=false;
+    if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+    video.srcObject=null;
+  }
+  function closeScanner(){ stopCamera(); scanner.hidden=true; scanBtn.focus(); }
+
+  async function loop(){
+    if(!running) return;
+    try{
+      if(video.readyState>=2){
+        const codes=await detector.detect(video);
+        const c=codes.find(x=>/^\d{8,14}$/.test(x.rawValue));
+        if(c){
+          if(navigator.vibrate) navigator.vibrate(80);
+          closeScanner();
+          qEl.value=c.rawValue; render();
+          window.scrollTo({top:document.getElementById("count").offsetTop-200,behavior:"smooth"});
+          return;
+        }
+      }
+    }catch(e){}
+    setTimeout(loop,180);
+  }
+
+  scanBtn.onclick=openScanner;
+  document.getElementById("scanClose").onclick=closeScanner;
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !scanner.hidden) closeScanner(); });
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden && !scanner.hidden) closeScanner(); });
+  // Acceso directo «Escanear» del icono de la app (abre index.html#escanear)
+  if(location.hash==="#escanear"){ history.replaceState(null,"",location.pathname+location.search); openScanner(); }
+
+  // ---------- App instalable (PWA) ----------
+  // El service worker guarda la web y el catálogo para usarla sin conexión. Solo funciona con https de confianza
+  // (o localhost): con el certificado autofirmado del PC el navegador no lo permite y la web sigue funcionando sin él.
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const installBtn=document.getElementById("install"); let installEvt=null;
+  window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEvt=e; installBtn.hidden=false; });
+  installBtn.onclick=async()=>{ if(!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt=null; installBtn.hidden=true; };
+  window.addEventListener("appinstalled",()=>{ installBtn.hidden=true; });
+})();
+</script>
+</body>
+</html>
